@@ -14,9 +14,9 @@ public class DbConnection {
                 Class.forName("org.postgresql.Driver");
 
                 connection = DriverManager.getConnection(
-                        "jdbc:postgresql://localhost:5432/Project",
-                        "postgres",
-                        "root"
+                        "jdbc:postgresql://172.16.1.195:5331/dbdemo",
+                        "dbuser",
+                        "yF2awnXt"
                 );
 
             } catch (Exception e) {

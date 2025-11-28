@@ -1,21 +1,25 @@
 package org.example.model;
 
-import java.util.Objects;
-
 public class Book implements Comparable<Book> {
-    private String isbn;
+    private int isbn;
     private String title;
     private String author;
     private int publishYear;
     private boolean isAvailable;
 
-
-    public Book(String isbn, String title, String author, int publishYear, boolean isAvailable) {
+    public Book(int isbn, String title, String author, int publishYear, boolean isAvailable) {
         this.isbn = isbn;
         this.title = title;
         this.author = author;
         this.publishYear = publishYear;
         this.isAvailable = isAvailable;
+    }
+
+    public Book() {
+
+    }
+
+    public Book(int isbn, String title, String author, int publishYear) {
     }
 
     public String getAuthor() {
@@ -26,16 +30,16 @@ public class Book implements Comparable<Book> {
         return isAvailable;
     }
 
-    public String getIsbn() {
+    public int getIsbn() {
         return isbn;
-    }
-
-    public int getPublishYear() {
-        return publishYear;
     }
 
     public String getTitle() {
         return title;
+    }
+
+    public int getPublishYear() {
+        return publishYear;
     }
 
     public void setAuthor(String author) {
@@ -46,7 +50,7 @@ public class Book implements Comparable<Book> {
         isAvailable = available;
     }
 
-    public void setIsbn(String isbn) {
+    public void setIsbn(int isbn) {
         this.isbn = isbn;
     }
 
@@ -62,12 +66,13 @@ public class Book implements Comparable<Book> {
     public String toString() {
         return "Book{" +
                 "author='" + author + '\'' +
-                ", isbn='" + isbn + '\'' +
+                ", isbn=" + isbn +
                 ", title='" + title + '\'' +
                 ", publishYear=" + publishYear +
                 ", isAvailable=" + isAvailable +
                 '}';
     }
+
     @Override
     public int compareTo(Book o) {
         return this.title.compareToIgnoreCase(o.title);

@@ -1,19 +1,17 @@
 package org.example.service;
 
-import org.example.CustomException.GlobleExceptionHandler;
-import org.example.dao.impl.BookDaoImpl;
-import org.example.model.Book;
 
-import java.util.List;
+import org.example.customException.IdDoesNotFoundException;
+
+import java.sql.SQLException;
 
 public interface LibraryService {
 
-    void addBook(Book book) throws GlobleExceptionHandler.InvalidBookOperationException;
-    void borrowBook(int studentId, String isbn) throws GlobleExceptionHandler.BookNotAvailableException, GlobleExceptionHandler.InvalidBookOperationException;
-    void returnBook(int studentId, String isbn) throws GlobleExceptionHandler.InvalidBookOperationException;
-    List<Book> listBooksSortedByTitle();
-    List<Book> listBooksSortedByAuthor();
-    List<Book> listBooksSortedByYear();
-    Book searchByIsbn(String isbn) throws GlobleExceptionHandler.InvalidBookOperationException;
 
+    void borrowBook(int personId, int bookId) throws SQLException, IdDoesNotFoundException;
+
+    void returnBook(int personId, int bookId) throws SQLException, IdDoesNotFoundException;
+
+    void showIssuedBooks(int personId, int issueBid) throws SQLException, IdDoesNotFoundException;
 }
+//in my main class i want  admin and user if ohter persont and other user is not eligible for this
